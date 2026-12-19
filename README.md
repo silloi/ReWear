@@ -4,15 +4,13 @@
 
 ReWear helps students sell, swap, or give away clothes on campus. Photograph a garment, check the listing and suggested price, then share a link with another student. Both students agree on a meeting place and confirm the handoff from their own phones.
 
-**[Open ReWear](https://rewear-swap-d2.effervescentguide128.chatgpt.site/)** · **[Watch the 80-second demo](https://youtube.com/shorts/G4YFUHhUkN4)** · [Run locally](#run-locally) · [Architecture and deployment](docs/architecture.md)
+**[Open ReWear](https://rewear-swap-d2.effervescentguide128.chatgpt.site/)** · [Watch on YouTube](https://youtube.com/shorts/G4YFUHhUkN4) · [Run locally](#run-locally) · [Architecture and deployment](docs/architecture.md)
 
-| Start a scan | Review the estimate | Arrange pickup |
-| :---: | :---: | :---: |
-| <img src="docs/home.png" width="235" alt="ReWear mobile home with Scan your item and Choose a photo"> | <img src="docs/estimate.png" width="235" alt="Sample cardigan with a condition score, price range and editable purchase price"> | <img src="docs/pickup.png" width="235" alt="A student proposes meeting at the APU Library entrance at 12:15"> |
+## From a T-shirt to a campus handoff
 
-These screenshots use the built-in sample cardigan. The video follows a black T-shirt from the seller’s camera to the buyer’s pickup confirmation.
+Watch the 80-second silent demo below. The seller scans a black T-shirt and lists it for **¥350**. At **0:54**, the view switches to the buyer.
 
-## What happens in the demo
+https://github.com/user-attachments/assets/937b1496-5409-4535-bcb6-b1b9ad532ae6
 
 | Time | Action |
 | --- | --- |
@@ -23,6 +21,14 @@ These screenshots use the built-in sample cardigan. The video follows a black T-
 | [1:06](https://www.youtube.com/watch?v=G4YFUHhUkN4&t=66s) | The seller accepts and confirms handoff. The buyer confirms receipt, and the listing changes to **Sold**. |
 
 The first 54 seconds are a phone screen recording. The final 26 seconds show the same shirt, price and score in a local run of the exchange flow using two browser profiles. No payment was processed.
+
+## Try the sample
+
+The built-in cardigan lets you try the same flow without a camera or an API key.
+
+| Start a scan | Review the estimate | Arrange pickup |
+| :---: | :---: | :---: |
+| <img src="docs/home.png" width="235" alt="ReWear mobile home with Scan your item and Choose a photo"> | <img src="docs/estimate.png" width="235" alt="Sample cardigan with a condition score, price range and editable purchase price"> | <img src="docs/pickup.png" width="235" alt="A student proposes meeting at the APU Library entrance at 12:15"> |
 
 ## How ReWear makes a suggestion
 

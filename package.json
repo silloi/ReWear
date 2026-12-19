@@ -1,0 +1,11 @@
+{
+  "name": "rewear-campus",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ReWear campus clothing exchange by Team WeWear",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --check web/app.js && node --test tests/exchange.test.mjs"
+  }
+}

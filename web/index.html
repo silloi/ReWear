@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="rewear-scan-api" content="">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Scan a garment, review a condition score and arrange a campus handoff. Interactive prototype.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf4e8">
+  <title>ReWear — Clothing exchange</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/clothes.png" as="image" fetchpriority="low">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=priceReason1">
+  <script src="app.js?v=priceReason1" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="discover" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></symbol>
+    <symbol id="exchange" viewBox="0 0 24 24"><path d="M3 7h18m-5-5 5 5-5 5M21 17H3m5-5-5 5 5 5"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3 22v-2a9 6 0 0 1 18 0v2"/></symbol>
+    <symbol id="camera" viewBox="0 0 32 26"><path d="M4 6h5l3-4h8l3 4h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="16" cy="14" r="6"/><path d="M25 10h1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 36 30"><path d="M2 15h31M20 3l13 12-13 12"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 9.4A8.7 8.7 0 1 1 4 16"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7.6v.1"/></symbol>
+    <symbol id="hanger" viewBox="0 0 28 24"><path d="M10.8 6.6a3.3 3.3 0 1 1 4.5 3c-1 .5-1.3 1-1.3 2L25.6 18a1.6 1.6 0 0 1-.8 3H3.2a1.6 1.6 0 0 1-.8-3L14 11.6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 7L21 5" stroke-width="4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="invite-person" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v2M19 7v6m-3-3h6"/></symbol>
+    <symbol id="copy-code" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
+    <symbol id="send-invite" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v12h18V10h-3"/></symbol>
+  </svg>
+  <div class="shell" data-scene="home">
+    <header class="mast">
+      <button class="brand" type="button" data-action="start" aria-label="ReWear home">
+        <span class="patch"><span>ReWear</span>
+          <svg viewBox="0 0 200 78" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M6 32Q20 8 78 11M113 69 191 64"/>
+          </svg>
+        </span>
+      </button>
+      <nav aria-label="Campus" id="nav">
+        <button data-action="browse"><svg class="icon" aria-hidden="true"><use href="#discover"/></svg>Discover</button>
+        <button data-action="wardrobe"><svg class="icon" aria-hidden="true"><use href="#hanger"/></svg>Wardrobe</button>
+        <button data-action="intro"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Scan</button>
+        <button data-action="exchanges"><svg class="icon" aria-hidden="true"><use href="#exchange"/></svg>Exchanges</button>
+        <button data-action="profile"><svg class="icon" aria-hidden="true"><use href="#person"/></svg>Profile</button>
+      </nav>
+      <div class="tools">
+        <button class="plain invite-entry" data-action="invite" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#invite-person"/></svg>Invite a friend</button>
+        <button class="plain about" data-action="info" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>Demo info</button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
+    <dialog id="scanner" aria-labelledby="scan-title">
+      <div class="bar">
+        <h2 id="scan-title">Scan your item</h2>
+        <button class="plain" data-action="close-camera" aria-label="Close camera"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div id="viewfinder">
+        <video id="camera-feed" autoplay playsinline muted aria-label="Live camera preview"></video>
+        <span id="scan-status" role="status">Opening camera…</span>
+      </div>
+      <p id="scan-tip">Fit the whole piece in the frame. Photos stay here until you tap Analyze.</p>
+      <button class="cta" data-action="shutter" aria-label="Take photo" disabled><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Take photo</button>
+      <button class="cta" data-action="retry-camera" hidden>Try camera again</button>
+      <div class="camera-options">
+        <button class="link" data-action="library">Photo library</button>
+        <button class="link" data-action="flip">Switch camera</button>
+      </div>
+    </dialog>
+    <dialog aria-labelledby="dialog-title" id="modal"></dialog>
+  </div>
+</body>
+</html>
